@@ -31,3 +31,8 @@ build/
 
 ### VS Code ###
 .vscode/
+
+__MACOSX/
+AirTicketReservationSystem/
+.idea/
+target/
