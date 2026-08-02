@@ -1,0 +1,170 @@
+/* Admin Theme - Black and White Shadcn-inspired Theme */
+
+/* Base colors */
+:root {
+  --background: 0 0% 100%;
+  --foreground: 0 0% 3.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 3.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 3.9%;
+  --primary: 0 0% 9%;
+  --primary-foreground: 0 0% 98%;
+  --secondary: 0 0% 96.1%;
+  --secondary-foreground: 0 0% 9%;
+  --muted: 0 0% 96.1%;
+  --muted-foreground: 0 0% 45.1%;
+  --accent: 0 0% 96.1%;
+  --accent-foreground: 0 0% 9%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 0 0% 89.8%;
+  --input: 0 0% 89.8%;
+  --ring: 0 0% 3.9%;
+  --radius: 0.5rem;
+}
+
+/* Common utility classes */
+.admin-btn {
+  @apply inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  padding: 0.5rem 1rem;
+}
+
+.admin-btn:hover {
+  background-color: hsl(var(--primary) / 0.9);
+}
+
+.admin-btn-outline {
+  @apply inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+  border: 1px solid hsl(var(--border));
+  background-color: transparent;
+  color: hsl(var(--foreground));
+  padding: 0.5rem 1rem;
+}
+
+.admin-btn-outline:hover {
+  background-color: hsl(var(--accent));
+  color: hsl(var(--accent-foreground));
+}
+
+.admin-card {
+  @apply rounded-lg border bg-card text-card-foreground shadow-sm;
+  border-color: hsl(var(--border));
+  padding: 1.5rem;
+}
+
+.admin-input {
+  @apply flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+.admin-label {
+  @apply text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+/* Layout classes */
+.admin-container {
+  @apply mx-auto px-4 sm:px-6 lg:px-8;
+  max-width: 1280px;
+}
+
+.admin-header {
+  @apply flex items-center justify-between py-4 border-b;
+  border-color: hsl(var(--border));
+}
+
+.admin-sidebar {
+  @apply w-64 border-r h-screen;
+  border-color: hsl(var(--border));
+  background-color: hsl(var(--background));
+}
+
+.admin-main {
+  @apply flex-1 p-6;
+  background-color: hsl(var(--secondary));
+  min-height: calc(100vh - 4rem);
+}
+
+/* Table styles */
+.admin-table {
+  @apply w-full caption-bottom text-sm;
+}
+
+.admin-table-header {
+  @apply [&_tr]:border-b;
+  border-color: hsl(var(--border));
+}
+
+.admin-table-body {
+  @apply [&_tr:last-child]:border-0;
+}
+
+.admin-table-row {
+  @apply border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted;
+  border-color: hsl(var(--border));
+}
+
+.admin-table-head {
+  @apply h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0;
+}
+
+.admin-table-cell {
+  @apply p-4 align-middle [&:has([role=checkbox])]:pr-0;
+}
+
+/* Form elements */
+.admin-form-group {
+  @apply space-y-2 mb-4;
+}
+
+/* Alert and notification styles */
+.admin-alert {
+  @apply relative w-full rounded-lg border p-4 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:text-foreground;
+  border-color: hsl(var(--border));
+}
+
+.admin-alert-error {
+  @apply bg-destructive/15 text-destructive;
+}
+
+.admin-alert-success {
+  @apply bg-green-500/15 text-green-600;
+}
+
+/* Badge styles */
+.admin-badge {
+  @apply inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2;
+  border-color: hsl(var(--border));
+}
+
+.admin-badge-primary {
+  @apply bg-primary text-primary-foreground hover:bg-primary/80;
+}
+
+.admin-badge-secondary {
+  @apply bg-secondary text-secondary-foreground hover:bg-secondary/80;
+}
+
+/* Dropdown and menu styles */
+.admin-dropdown {
+  @apply relative inline-block text-left;
+}
+
+.admin-dropdown-content {
+  @apply absolute right-0 mt-2 w-56 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none;
+  z-index: 10;
+}
+
+.admin-dropdown-item {
+  @apply block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900;
+}
+
+/* Responsive utilities */
+@media (max-width: 640px) {
+  .admin-sidebar {
+    @apply hidden;
+  }
+}
